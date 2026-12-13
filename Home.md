@@ -70,11 +70,6 @@ nothing, and a warning is issued.
 
 ## Building and running
 
-**Libraries.** MPI, GSL, GMP, HDF5 (`HAVE_HDF5`), and the SOLAS fork of GRACKLE, which also pulls in
-`gfortran` and `quadmath`. The Makefile expects GRACKLE under `$(HOME)/Codes/grackle` and compiles
-with `-DCONFIG_BFLOAT_8`; adjust `GRACKLE_INCL`/`GRACKLE_LIB` for another location. FFTW is needed
-only with `PMGRID`, `hwloc` only with `IMPOSE_PINNING`.
-
 **Build.** Copy `Template-Config.sh` to `Config.sh` and `Template-Makefile.systype` to
 `Makefile.systype`, select a `SYSTYPE`, then `make`. `check.py` runs over the sources to catch
 options that are used but not declared; options deliberately absent from `Template-Config.sh` are

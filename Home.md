@@ -2,15 +2,11 @@
 
 `arepo_solas` is the version of the moving-mesh code AREPO used by the SOLAS project. On top of the
 public release (Weinberger et al. 2020) it adds a stellar evolution and feedback model in which
-winds, supernovae (SNe) and radiation are all drawn from one set of stellar evolutionary tracks, an
+winds, supernovae (SNe), and radiation are all drawn from one set of stellar evolutionary tracks, an
 on-the-fly ray-tracing radiative transfer (RT) module that runs on the Delaunay connectivity of the
 Voronoi mesh, a non-equilibrium chemistry and cooling coupling through a modified
 [GRACKLE](https://github.com/mnickolas1/grackle), feedback-aware timestep limiters, and a domain
-decomposition that balances the extra work channels. Nothing in the mesh construction,
-hydrodynamics or gravity solver of public AREPO is changed.
-
-The model is aimed at high resolution: star-by-star simulations of clusters and giant molecular
-clouds (GMCs) at one end, isolated galaxies with stellar-population star particles at the other.
+decomposition that balances the extra work channels.
 
 This page describes what each module does and where it lives. Every runtime parameter is listed on
 the [Parameters](https://github.com/solas-sims/arepo_solas/wiki/Parameters) page.

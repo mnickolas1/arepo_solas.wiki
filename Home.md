@@ -159,8 +159,8 @@ Feedback is never written straight into the conserved variables. Each event adds
 momentum and total energy to per-cell buffers (`SphP[i].StarMassFeed`, `StarChemFeed[]`,
 `StarMetalsFeed`, `StarMomentumFeed[3]`, `StarEnergyFeed`), and the buffers are folded into the
 conserved variables when the cell closes its own step. 
-Every event evaluates the cell state as
-conserved variables *plus* current buffers, so it sees the deposits of all events processed before
+
+Every event evaluates the cell state as conserved variables *plus* current buffers, so it sees the deposits of all events processed before
 it: the result is the same as applying the events one after another directly to the cell, with the
 update deferred to the cell's own timestep.
 

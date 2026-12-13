@@ -66,6 +66,44 @@ dependencies between options:
 `SUPERNOVAE` without `TREE_BASED_TIMESTEPS` compiles, but the SN timestep limiter then does
 nothing, and a warning is issued.
 
+```mermaid
+graph TD
+    STARS --> SP["STAR_PARTICLES = 0 | 1 | 2"]
+    COOLING --> SFR["USE_SFR"]
+    COOLING --> GRK["USE_GRACKLE"]
+    GRK --> CHEM["GRACKLE_CHEMISTRY &ge; 2"]
+    SFR --> SFMOD["exactly one of<br/>EEOS_SF / AGORA_SF / JEANS_SF"]
+    SFR -. or .-> SP
+    SP --> ISBS["INDIVIDUAL_STAR_BY_STAR_FORMATION<br/>needs USE_SFR<br/>and STAR_PARTICLES = 2"]
+
+    subgraph CH["radiation channels"]
+        RP["RADIATION_PRESSURE"] --> IRB["IR_MOMENTUM_BOOST"]
+        DS["DISSOCIATION"] --> RTT["RT_TIMESTEP"]
+        PI["PHOTOIONIZATION"] --> RTT
+        %% invisible link, only to keep PHOTOELECTRIC_HEATING on the channel row
+        PE["PHOTOELECTRIC_HEATING"] ~~~ IRB
+    end
+
+    CHEM --> SRA[["STAR_RADIATION_ACTIVE"]]
+    RP --> SRA
+    PE --> SRA
+    DS --> SRA
+    PI --> SRA
+
+    subgraph MC["mechanical channels"]
+        WIND["WIND"]
+        SN["SUPERNOVAE"]
+    end
+
+    SP --> SFA[["STAR_FEEDBACK_ACTIVE"]]
+    WIND --> SFA
+    SN --> SFA
+    SRA --> SFA
+
+    SRA --> RTOPT["RT_LONG_TIMESTEP<br/>RT_STATISTICS<br/>RT_COMM_SYNC"]
+    SFA --> FBOPT["STAR_IN_CELL<br/>STAR_HOST_REFINEMENT<br/>STAR_OLD_AGE"]
+```
+
 ---
 
 ## Building and running

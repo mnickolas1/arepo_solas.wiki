@@ -50,6 +50,7 @@ the [Parameters](https://github.com/solas-sims/arepo_solas/wiki/Parameters) page
 channels. The Makefile then defines the derived macros `STAR_FEEDBACK_ACTIVE` and
 `STAR_RADIATION_ACTIVE` if any of their constituent channels is active, and enforces the
 dependencies between options:
+
 | Option | Requires |
 |---|---|
 | `STAR_FEEDBACK_ACTIVE` | `STAR_PARTICLES` |
@@ -103,7 +104,9 @@ graph TD
     SFA --> FBOPT["STAR_IN_CELL<br/>STAR_HOST_REFINEMENT<br/>STAR_OLD_AGE"]
 ```
 
-A **plain arrow** is a requirement: the node it points at cannot be used unless the node it comes from is also on. A **thick arrow** is the opposite relation — the source switches the target on by itself.
+A **plain arrow** is a requirement: the node it points at cannot be used unless the node it comes from is also on. 
+
+A **thick arrow** is the opposite relation — the source switches the target on by itself.
 
 A few rules the graph cannot carry:
 

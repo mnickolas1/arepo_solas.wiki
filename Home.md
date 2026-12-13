@@ -63,9 +63,6 @@ dependencies between options:
 | `IR_MOMENTUM_BOOST` | `RADIATION_PRESSURE` |
 | `INDIVIDUAL_STAR_BY_STAR_FORMATION` | `USE_SFR`, `STAR_PARTICLES=2` |
 
-`SUPERNOVAE` without `TREE_BASED_TIMESTEPS` compiles, but the SN timestep limiter then does
-nothing, and a warning is issued.
-
 ```mermaid
 graph TD
     STARS --> SP["STAR_PARTICLES = 0 | 1 | 2"]

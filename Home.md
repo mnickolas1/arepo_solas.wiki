@@ -85,10 +85,10 @@ graph TD
     end
 
     CHEM --> SRA[["STAR_RADIATION_ACTIVE"]]
-    RP --> SRA
-    PE --> SRA
-    DS --> SRA
-    PI --> SRA
+    RP ==> SRA
+    PE ==> SRA
+    DS ==> SRA
+    PI ==> SRA
 
     subgraph MC["mechanical channels"]
         WIND["WIND"]
@@ -96,14 +96,44 @@ graph TD
     end
 
     SP --> SFA[["STAR_FEEDBACK_ACTIVE"]]
-    WIND --> SFA
-    SN --> SFA
-    SRA --> SFA
+    WIND ==> SFA
+    SN ==> SFA
+    SRA ==> SFA
 
     SRA --> RTOPT["RT_LONG_TIMESTEP<br/>RT_STATISTICS<br/>RT_COMM_SYNC"]
     SFA --> FBOPT["STAR_IN_CELL<br/>STAR_HOST_REFINEMENT<br/>STAR_OLD_AGE"]
 ```
 
+There are two kinds of edge. A **plain arrow** is a requirement: the node it points at cannot be
+used unless the node it comes from is also on. A **thick arrow** is the opposite relation — the
+source switches the target on by itself, with nothing for you to set, since the Makefile defines
+`STAR_FEEDBACK_ACTIVE` and `STAR_RADIATION_ACTIVE` (the double-bordered nodes) as soon as any one
+of the channels feeding them is enabled. `STAR_FEEDBACK_ACTIVE` therefore arrives on its own once
+you set `WIND`, but it still *requires* `STAR_PARTICLES` — which is why one arrow into it is thick
+and the other plain. The dashed `or` edge is an alternative rather than a requirement:
+`STAR_PARTICLES` needs either `USE_SFR` or `STAR_FEEDBACK_ACTIVE`, and the feedback chain satisfies
+the second on its own, so a feedback-only run needs no star formation.
+
+The two boxes group the feedback channels with the options that hang off a single channel; they are
+not flags themselves. The umbrella flags are left out to keep the graph readable: setting
+`STAR_FEEDBACK` is the same as setting `WIND`, `RADIATION` and `SUPERNOVAE`, and `RADIATION` the
+same as setting the four radiation channels.
+
+A few rules the graph cannot carry:
+
+- Exactly one cooling model, `PRIMORDIAL_COOLING` or `USE_GRACKLE`, and each requires `COOLING`.
+- Exactly one star formation model, and `EEOS_SF` requires `PRIMORDIAL_COOLING` — so it cannot be
+  combined with GRACKLE, and `INDIVIDUAL_STAR_BY_STAR_FORMATION` still needs one of the three set
+  even though it replaces the spawning routine.
+- `LOW_TEMP_COOLING` requires `PRIMORDIAL_COOLING`.
+- `RT_TIMESTEP` needs `DISSOCIATION` **or** `PHOTOIONIZATION`, not both, even though the graph
+  draws an arrow from each.
+- `SUPERNOVAE` without `TREE_BASED_TIMESTEPS` compiles, but the SN timestep limiter then does
+  nothing, and a warning is issued.
+- `RT_LONG_TIMESTEP` with `CREATE_FULL_MESH` warns, since the mesh is then rebuilt every step
+  anyway and no cost is saved.
+- `STARS` and `BLACKHOLES` are rejected together with `GENERATE_GAS_IN_ICS`, `READ_DM_AS_GAS`,
+  `COMBINETYPES` or `TILE_ICS`.
 ---
 
 ## Building and running

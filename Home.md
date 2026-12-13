@@ -50,7 +50,6 @@ the [Parameters](https://github.com/solas-sims/arepo_solas/wiki/Parameters) page
 channels. The Makefile then defines the derived macros `STAR_FEEDBACK_ACTIVE` and
 `STAR_RADIATION_ACTIVE` if any of their constituent channels is active, and enforces the
 dependencies between options:
-
 | Option | Requires |
 |---|---|
 | `STAR_FEEDBACK_ACTIVE` | `STAR_PARTICLES` |
@@ -62,6 +61,9 @@ dependencies between options:
 | `RT_LONG_TIMESTEP`, `RT_STATISTICS` | `STAR_RADIATION_ACTIVE` |
 | `IR_MOMENTUM_BOOST` | `RADIATION_PRESSURE` |
 | `INDIVIDUAL_STAR_BY_STAR_FORMATION` | `USE_SFR`, `STAR_PARTICLES=2` |
+
+
+In graph:
 
 ```mermaid
 graph TD
@@ -101,20 +103,7 @@ graph TD
     SFA --> FBOPT["STAR_IN_CELL<br/>STAR_HOST_REFINEMENT<br/>STAR_OLD_AGE"]
 ```
 
-There are two kinds of edge. A **plain arrow** is a requirement: the node it points at cannot be
-used unless the node it comes from is also on. A **thick arrow** is the opposite relation — the
-source switches the target on by itself, with nothing for you to set, since the Makefile defines
-`STAR_FEEDBACK_ACTIVE` and `STAR_RADIATION_ACTIVE` (the double-bordered nodes) as soon as any one
-of the channels feeding them is enabled. `STAR_FEEDBACK_ACTIVE` therefore arrives on its own once
-you set `WIND`, but it still *requires* `STAR_PARTICLES` — which is why one arrow into it is thick
-and the other plain. The dashed `or` edge is an alternative rather than a requirement:
-`STAR_PARTICLES` needs either `USE_SFR` or `STAR_FEEDBACK_ACTIVE`, and the feedback chain satisfies
-the second on its own, so a feedback-only run needs no star formation.
-
-The two boxes group the feedback channels with the options that hang off a single channel; they are
-not flags themselves. The umbrella flags are left out to keep the graph readable: setting
-`STAR_FEEDBACK` is the same as setting `WIND`, `RADIATION` and `SUPERNOVAE`, and `RADIATION` the
-same as setting the four radiation channels.
+A **plain arrow** is a requirement: the node it points at cannot be used unless the node it comes from is also on. A **thick arrow** is the opposite relation — the source switches the target on by itself.
 
 A few rules the graph cannot carry:
 
